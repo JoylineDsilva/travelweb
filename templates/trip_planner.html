@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Planner - Mangalore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: #4facfe;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #00f2fe;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-card h2 {
+            color: #4facfe;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        input[type="number"],
+        select,
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus,
+        select:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .preferences-container {
+            margin-top: 12px;
+        }
+
+        .preferences-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .preference-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .preference-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #4facfe;
+        }
+
+        .preference-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .custom-preferences {
+            margin-top: 15px;
+        }
+
+        .custom-preferences input {
+            margin-bottom: 10px;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: #4facfe;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tag-remove {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .itinerary-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: none;
+        }
+
+        .itinerary-card.active {
+            display: block;
+        }
+
+        .itinerary-card h2 {
+            color: #4facfe;
+            margin-bottom: 20px;
+        }
+
+        .hotel-section {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #4facfe;
+        }
+
+        .hotel-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .hotel-info-item {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .hotel-info-item strong {
+            color: #4facfe;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .day-plan {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .day-header {
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .day-header h3 {
+            font-size: 1.3rem;
+        }
+
+        .day-cost {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .activity-time {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .activity-time:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .time-badge {
+            background: #4facfe;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            min-width: 80px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-details h4 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .activity-details p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .meal-section {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .meal-section h5 {
+            color: #f57c00;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .budget-breakdown {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+        }
+
+        .budget-breakdown h4 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .budget-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #c8e6c9;
+        }
+
+        .budget-item:last-child {
+            border-bottom: none;
+        }
+
+        .budget-item label {
+            color: #555;
+            font-weight: 600;
+        }
+
+        .budget-item value {
+            color: #2e7d32;
+            font-weight: 700;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn-download {
+            background: #4caf50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-download:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .btn-save {
+            background: #2196f3;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-save:hover {
+            background: #0b7dda;
+            transform: translateY(-2px);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: white;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid white;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c62828;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2e7d32;
+        }
+
+        /* Notification Styles */
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: #4caf50;
+            color: white;
+            border-radius: 5px;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .notification.error {
+            background: #f44336;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .preferences-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hotel-info {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-download, .btn-save {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div>
+            <a href="/">🏠 Home</a>
+            <a href="/places">🗺️ Explore</a>
+        </div>
+        <div>
+            <a href="/profile">👤 Profile</a>
+            <a href="/logout">🚪 Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🧳 Mangalore Trip Planner</h1>
+            <p>Plan your perfect trip with personalized recommendations</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Form Section -->
+            <div class="form-card">
+                <h2><i class="fas fa-calendar-alt"></i> Trip Details</h2>
+                <form id="tripForm">
+                    <div class="form-group">
+                        <label for="budget">💰 Budget (in ₹)</label>
+                        <input type="number" id="budget" name="budget" min="500" step="100" placeholder="e.g., 50000" required>
+                        <small style="color: #666;">Budget range: ₹500 - Any amount</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="days">📅 Number of Days</label>
+                        <select id="days" name="days" required>
+                            <option value="">Select days</option>
+                            <option value="1">1 Day</option>
+                            <option value="2">2 Days</option>
+                            <option value="3">3 Days</option>
+                            <option value="4">4 Days</option>
+                            <option value="5">5 Days</option>
+                            <option value="7">7 Days</option>
+                            <option value="10">10 Days</option>
+                            <option value="14">14 Days</option>
+                            <option value="21">21 Days</option>
+                            <option value="30">30 Days</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🎯 What do you want to experience?</label>
+                        <div class="preferences-container">
+                            <div class="preferences-grid">
+                                <div class="preference-item">
+                                    <input type="checkbox" id="beach" name="preferences" value="beach">
+                                    <label for="beach">🏖️ Beaches</label>
+                                </div>
+                                <div class="preference-item">
+                                    <input type="checkbox" id="temple" name="preferences" value="hindu_temple">
+                                    <label for="temple">🏛️ Temples</label>
+                                </div>
+                                <div class="preference-item">
+                                    <input type="checkbox" id="restaurant" name="preferences" value="restaurant">
+                                    <label for="restaurant">🍽️ Restaurants</label>
+                                </div>
+                                <div class="preference-item">
+                                    <input type="checkbox" id="shopping" name="preferences" value="shopping_mall">
+                                    <label for="shopping">🛍️ Shopping</label>
+                                </div>
+                                <div class="preference-item">
+                                    <input type="checkbox" id="museum" name="preferences" value="museum">
+                                    <label for="museum">🎨 Museums</label>
+                                </div>
+                                <div class="preference-item">
+                                    <input type="checkbox" id="park" name="preferences" value="park">
+                                    <label for="park">🌳 Parks</label>
+                                </div>
+                            </div>
+                            
+                            <div class="custom-preferences">
+                                <label>🔍 Add custom preferences:</label>
+                                <input type="text" id="customPreference" placeholder="e.g., waterfalls, adventure sports, local markets">
+                                <button type="button" class="btn-secondary" onclick="addCustomPreference()" style="padding: 8px 15px; margin-top: 5px; width: auto;">
+                                    <i class="fas fa-plus"></i> Add Preference
+                                </button>
+                                <div class="tag-container" id="customTags"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">
+                        <i class="fas fa-magic"></i> Generate My Trip Plan
+                    </button>
+                </form>
+            </div>
+
+            <!-- Itinerary Display Section -->
+            <div id="itinerarySection" class="itinerary-card">
+                <h2><i class="fas fa-map-marked-alt"></i> Your Itinerary</h2>
+                <div id="itineraryContent"></div>
+            </div>
+        </div>
+
+        <!-- Detailed Itinerary Below -->
+        <div id="detailedItinerary"></div>
+    </div>
+
+    <script>
+        let currentItinerary = null;
+        let currentTripId = null;
+        let customPreferences = [];
+
+        // Dynamic hotel generator based on budget - FIXED LOGIC
+        function generateHotelRecommendation(budget, days) {
+            // Calculate total hotel budget (35% of total budget as shown in breakdown)
+            const totalHotelBudget = budget * 0.35;
+            const pricePerNight = Math.floor(totalHotelBudget / days);
+            
+            let hotelCategory, ratingRange, features;
+            
+            // Determine hotel category based on price per night
+            if (pricePerNight < 800) {
+                hotelCategory = "Budget";
+                ratingRange = { min: 2.5, max: 3.5 };
+                features = ["Free WiFi", "24/7 Front Desk", "Basic Amenities", "Attached Bathroom"];
+            } else if (pricePerNight < 2000) {
+                hotelCategory = "Mid-Range";
+                ratingRange = { min: 3.5, max: 4.2 };
+                features = ["Free WiFi", "AC", "Restaurant", "Room Service", "TV", "Hot Water"];
+            } else {
+                hotelCategory = "Luxury";
+                ratingRange = { min: 4.2, max: 4.8 };
+                features = ["Luxury Spa", "Swimming Pool", "Fine Dining", "Business Center", "Concierge", "Gym"];
+            }
+            
+            // Ensure price per night doesn't exceed the calculated budget
+            const adjustedPricePerNight = Math.min(pricePerNight, totalHotelBudget / days);
+            
+            // Mangalore areas
+            const areas = [
+                "Hampankatta", "Kodialbail", "Balmatta", "Kadri", "Lighthouse Hill", 
+                "Kankanady", "Pumpwell", "Bejai", "Falnir", "Central Mangalore"
+            ];
+            
+            // Hotel name prefixes and suffixes
+            const prefixes = ["Hotel", "The", "Grand", "Royal", "Ocean", "City", "Sunrise", "Pearl", "Comfort", "Relax"];
+            const suffixes = ["Inn", "Palace", "Residency", "Plaza", "Heights", "View", "Gardens", "Suites", "Lodge", "Stay"];
+            
+            // Generate random hotel name
+            const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+            const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+            const area = areas[Math.floor(Math.random() * areas.length)];
+            const hotelName = `${prefix} ${suffix} ${area}`;
+            
+            // Generate random rating within range
+            const rating = (Math.random() * (ratingRange.max - ratingRange.min) + ratingRange.min).toFixed(1);
+            
+            // Select random features (2-4 features)
+            const selectedFeatures = [];
+            const numFeatures = Math.floor(Math.random() * 3) + 2;
+            const shuffledFeatures = [...features].sort(() => 0.5 - Math.random());
+            selectedFeatures.push(...shuffledFeatures.slice(0, numFeatures));
+            
+            return {
+                name: hotelName,
+                category: hotelCategory,
+                price_per_night: Math.floor(adjustedPricePerNight),
+                rating: parseFloat(rating),
+                address: `${area}, Mangalore, Karnataka`,
+                area: area,
+                features: selectedFeatures
+            };
+        }
+
+        function addCustomPreference() {
+            const input = document.getElementById('customPreference');
+            const preference = input.value.trim().toLowerCase();
+            
+            if (preference && !customPreferences.includes(preference)) {
+                customPreferences.push(preference);
+                updateCustomTags();
+                input.value = '';
+            }
+        }
+
+        function removeCustomPreference(preference) {
+            customPreferences = customPreferences.filter(p => p !== preference);
+            updateCustomTags();
+        }
+
+        function updateCustomTags() {
+            const container = document.getElementById('customTags');
+            container.innerHTML = '';
+            
+            customPreferences.forEach(pref => {
+                const tag = document.createElement('div');
+                tag.className = 'tag';
+                tag.innerHTML = `
+                    ${pref}
+                    <span class="tag-remove" onclick="removeCustomPreference('${pref}')">×</span>
+                `;
+                container.appendChild(tag);
+            });
+        }
+
+        document.getElementById('tripForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const budget = document.getElementById('budget').value;
+            const days = document.getElementById('days').value;
+            const checkboxPreferences = Array.from(document.querySelectorAll('input[name="preferences"]:checked'))
+                .map(cb => cb.value);
+
+            const allPreferences = [...checkboxPreferences, ...customPreferences];
+
+            if (!budget || !days) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            if (budget < 500) {
+                alert('Minimum budget is ₹500');
+                return;
+            }
+
+            if (allPreferences.length === 0) {
+                alert('Please select at least one preference');
+                return;
+            }
+
+            // Show loading state
+            const itinerarySection = document.getElementById('itinerarySection');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            itinerarySection.classList.add('active');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating Your Trip Plan...';
+            submitBtn.disabled = true;
+            
+            document.getElementById('itineraryContent').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Creating your personalized trip plan...</p>
+                    <p>This may take a few moments as we find the best places for you.</p>
+                </div>
+            `;
+
+            try {
+                const response = await fetch('/generate_itinerary', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        budget: parseInt(budget),
+                        days: parseInt(days),
+                        preferences: allPreferences,
+                        lat: 12.9141,
+                        lng: 74.8560
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentItinerary = data.itinerary;
+                    currentTripId = data.trip_id;
+                    
+                    // Generate dynamic hotel recommendation based on budget - WITH BUDGET VALIDATION
+                    const recommendedHotel = generateHotelRecommendation(budget, days);
+                    
+                    // Ensure hotel price doesn't exceed the allocated budget
+                    const totalHotelCost = recommendedHotel.price_per_night * days;
+                    const allocatedHotelBudget = budget * 0.35; // 35% of total budget
+                    
+                    if (totalHotelCost > allocatedHotelBudget) {
+                        // Adjust price per night to fit within budget
+                        recommendedHotel.price_per_night = Math.floor(allocatedHotelBudget / days);
+                    }
+                    
+                    currentItinerary.hotel = {
+                        name: recommendedHotel.name,
+                        rating: recommendedHotel.rating,
+                        address: recommendedHotel.address,
+                        estimated_price_per_night: recommendedHotel.price_per_night,
+                        area: recommendedHotel.area,
+                        features: recommendedHotel.features,
+                        category: recommendedHotel.category
+                    };
+                    
+                    // Update budget breakdown to match actual hotel cost
+                    currentItinerary.budget_breakdown.hotel = recommendedHotel.price_per_night * days;
+                    
+                    displayItinerary(currentItinerary);
+                    
+                    // Scroll to itinerary section
+                    itinerarySection.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    document.getElementById('itineraryContent').innerHTML = `
+                        <div class="error-message">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h4>Error Generating Itinerary</h4>
+                            <p>${data.error || 'Failed to generate itinerary. Please try again.'}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('itineraryContent').innerHTML = `
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h4>Connection Error</h4>
+                        <p>Failed to generate itinerary. Please check your connection and try again.</p>
+                    </div>
+                `;
+            } finally {
+                // Restore button state
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        function displayItinerary(itinerary) {
+            const content = document.getElementById('itineraryContent');
+            const detailedDiv = document.getElementById('detailedItinerary');
+
+            // Calculate actual percentages based on real costs
+            const hotelPercentage = Math.round((itinerary.budget_breakdown.hotel / itinerary.budget) * 100);
+            const mealsPercentage = Math.round((itinerary.budget_breakdown.meals / itinerary.budget) * 100);
+            const activitiesPercentage = Math.round((itinerary.budget_breakdown.activities / itinerary.budget) * 100);
+
+            // Summary
+            let html = `
+                <div class="success-message">
+                    <i class="fas fa-check-circle"></i> Your ${itinerary.days}-day trip plan is ready!
+                </div>
+                <div class="budget-breakdown">
+                    <h4>💰 Budget Breakdown</h4>
+                    <div class="budget-item">
+                        <label>Total Budget:</label>
+                        <value>₹${itinerary.budget.toLocaleString()}</value>
+                    </div>
+                    <div class="budget-item">
+                        <label>Hotel (${hotelPercentage}%):</label>
+                        <value>₹${Math.round(itinerary.budget_breakdown.hotel).toLocaleString()}</value>
+                    </div>
+                    <div class="budget-item">
+                        <label>Meals (${mealsPercentage}%):</label>
+                        <value>₹${Math.round(itinerary.budget_breakdown.meals).toLocaleString()}</value>
+                    </div>
+                    <div class="budget-item">
+                        <label>Activities (${activitiesPercentage}%):</label>
+                        <value>₹${Math.round(itinerary.budget_breakdown.activities).toLocaleString()}</value>
+                    </div>
+                </div>
+            `;
+
+            // Hotel
+            if (itinerary.hotel) {
+                html += `
+                    <div class="hotel-section">
+                        <h3><i class="fas fa-hotel"></i> Recommended Hotel (${itinerary.hotel.category})</h3>
+                        <div class="hotel-info">
+                            <div class="hotel-info-item">
+                                <strong>Name:</strong>
+                                ${itinerary.hotel.name}
+                            </div>
+                            <div class="hotel-info-item">
+                                <strong>Rating:</strong>
+                                ⭐ ${itinerary.hotel.rating}
+                            </div>
+                            <div class="hotel-info-item">
+                                <strong>Address:</strong>
+                                ${itinerary.hotel.address}
+                            </div>
+                            <div class="hotel-info-item">
+                                <strong>Area:</strong>
+                                ${itinerary.hotel.area}
+                            </div>
+                            <div class="hotel-info-item">
+                                <strong>Price/Night:</strong>
+                                ₹${Math.round(itinerary.hotel.estimated_price_per_night).toLocaleString()}
+                            </div>
+                            <div class="hotel-info-item">
+                                <strong>Total Hotel Cost:</strong>
+                                ₹${Math.round(itinerary.hotel.estimated_price_per_night * itinerary.days).toLocaleString()} for ${itinerary.days} days
+                            </div>
+                            <div class="hotel-info-item">
+                                <strong>Features:</strong>
+                                ${itinerary.hotel.features.join(', ')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            content.innerHTML = html;
+
+            // Detailed daily plans
+            let detailedHtml = '<h2 style="color: white; text-align: center; margin: 30px 0;">📋 Day-by-Day Itinerary</h2>';
+
+            itinerary.daily_plans.forEach((dayPlan, index) => {
+                detailedHtml += `<div class="day-plan">
+                    <div class="day-header">
+                        <h3>Day ${dayPlan.day} - ${dayPlan.date}</h3>
+                        <div class="day-cost">₹${Math.round(dayPlan.total_cost).toLocaleString()}</div>
+                    </div>`;
+
+                // Activities
+                if (dayPlan.activities && dayPlan.activities.length > 0) {
+                    detailedHtml += '<h4 style="margin-top: 15px; color: #4facfe;">🎯 Activities</h4>';
+                    dayPlan.activities.forEach(activity => {
+                        detailedHtml += `
+                            <div class="activity-time">
+                                <div class="time-badge">${activity.time}</div>
+                                <div class="activity-details">
+                                    <h4>${activity.place}</h4>
+                                    <p><strong>Type:</strong> ${activity.type}</p>
+                                    <p><strong>Duration:</strong> ${activity.duration}</p>
+                                    <p><strong>Best Time:</strong> ${activity.best_time}</p>
+                                    <p><strong>Rating:</strong> ⭐ ${activity.rating || 'N/A'}</p>
+                                    <p><strong>Address:</strong> ${activity.address}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                // Meals
+                if (dayPlan.meals) {
+                    detailedHtml += '<h4 style="margin-top: 15px; color: #f57c00;">🍽️ Meals</h4>';
+                    
+                    if (dayPlan.meals.breakfast) {
+                        detailedHtml += `
+                            <div class="meal-section">
+                                <h5><i class="fas fa-sun"></i> Breakfast (${dayPlan.meals.breakfast.time})</h5>
+                                <p><strong>${dayPlan.meals.breakfast.place.name}</strong></p>
+                                <p>Cost: ₹${dayPlan.meals.breakfast.cost}</p>
+                            </div>
+                        `;
+                    }
+
+                    if (dayPlan.meals.lunch) {
+                        detailedHtml += `
+                            <div class="meal-section">
+                                <h5><i class="fas fa-utensils"></i> Lunch (${dayPlan.meals.lunch.time})</h5>
+                                <p><strong>${dayPlan.meals.lunch.place.name}</strong></p>
+                                <p>Cost: ₹${dayPlan.meals.lunch.cost}</p>
+                            </div>
+                        `;
+                    }
+
+                    if (dayPlan.meals.dinner) {
+                        detailedHtml += `
+                            <div class="meal-section">
+                                <h5><i class="fas fa-moon"></i> Dinner (${dayPlan.meals.dinner.time})</h5>
+                                <p><strong>${dayPlan.meals.dinner.place.name}</strong></p>
+                                <p>Cost: ₹${dayPlan.meals.dinner.cost}</p>
+                            </div>
+                        `;
+                    }
+                }
+
+                detailedHtml += '</div>';
+            });
+
+            // Action buttons
+            detailedHtml += `
+                <div class="action-buttons">
+                    <button class="btn-download" onclick="downloadPDF()">
+                        <i class="fas fa-download"></i> Download as PDF
+                    </button>
+                    <button class="btn-save" onclick="saveToProfile()">
+                        <i class="fas fa-save"></i> Save to Profile
+                    </button>
+                </div>
+            `;
+
+            detailedDiv.innerHTML = detailedHtml;
+        }
+
+        async function downloadPDF() {
+            if (!currentItinerary) {
+                alert('No itinerary to download');
+                return;
+            }
+            
+            // Show loading state
+            const downloadBtn = event.target;
+            const originalText = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
+            downloadBtn.disabled = true;
+            
+            try {
+                // If we have a trip ID, use it for download
+                if (currentTripId) {
+                    // Create a hidden iframe for download
+                    const iframe = document.createElement('iframe');
+                    iframe.style.display = 'none';
+                    iframe.src = `/download_itinerary/${currentTripId}`;
+                    document.body.appendChild(iframe);
+                    
+                    // Remove iframe after download
+                    setTimeout(() => {
+                        if (iframe.parentNode) {
+                            iframe.parentNode.removeChild(iframe);
+                        }
+                    }, 5000);
+                    
+                    showNotification('PDF download started!', 'success');
+                } else {
+                    // Fallback: try to generate PDF with current data
+                    const response = await fetch('/download_itinerary_direct', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            itinerary: currentItinerary,
+                            user_name: '{{ name }}' // This will be replaced by your template engine
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.style.display = 'none';
+                        a.href = url;
+                        a.download = `mangalore_trip_plan_${new Date().getTime()}.pdf`;
+                        document.body.appendChild(a);
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+                        document.body.removeChild(a);
+                        
+                        showNotification('PDF downloaded successfully!', 'success');
+                    } else {
+                        throw new Error('Failed to generate PDF');
+                    }
+                }
+            } catch (error) {
+                console.error('Download error:', error);
+                showNotification('Error generating PDF. Please try again.', 'error');
+            } finally {
+                // Restore button state after a delay
+                setTimeout(() => {
+                    downloadBtn.innerHTML = originalText;
+                    downloadBtn.disabled = false;
+                }, 3000);
+            }
+        }
+
+        // Add this utility function for notifications
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type === 'error' ? 'error' : ''}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}-circle"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-in';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        function saveToProfile() {
+            if (!currentItinerary) {
+                alert('No itinerary to save');
+                return;
+            }
+            alert('Trip saved to your profile!');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Profile - Travel Guide App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-y: auto; /* Allow scrolling if content is long */
+        }
+
+        .profile-container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .profile-container .profile-details p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+            color: #eee;
+        }
+
+        .profile-container .profile-image-upload {
+            margin: 30px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-container .profile-image-upload img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.6);
+            margin-bottom: 20px;
+        }
+
+        .profile-container .profile-image-upload input[type="file"] {
+            display: none; /* Hide the default file input */
+        }
+
+        .profile-container .profile-image-upload .upload-btn {
+            background: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .profile-container .profile-image-upload .upload-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .profile-container .logout-btn {
+            background: #ff4d4d;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 30px;
+            transition: background 0.3s ease;
+            text-decoration: none; /* For the anchor tag */
+            display: inline-block; /* For the anchor tag */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .profile-container .logout-btn:hover {
+            background: #ff1a1a;
+            transform: scale(1.05);
+        }
+
+        /* Home Button */
+        .home-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .home-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <a href="/" class="home-btn">← Home</a>
+        <h2>Your Profile</h2>
+        
+        <div class="profile-image-upload">
+            <img id="current-profile-img" src="{{ user_image_url or url_for('static', filename='uploads/default-user.png') }}" alt="Profile Picture">
+            
+            <form id="profile-picture-form" action="/upload_profile_picture" method="POST" enctype="multipart/form-data">
+                <label for="profile_picture" class="upload-btn">
+                    Add/Change Picture
+                </label>
+                <input type="file" id="profile_picture" name="profile_picture" accept="image/*" onchange="this.form.submit()">
+            </form>
+            {% if message %}
+                <p style="color: #ffeb3b; font-size: 0.9em; margin-top: 10px;">{{ message }}</p>
+            {% endif %}
+        </div>
+
+        <div class="profile-details">
+            <p><strong>Name:</strong> {{ name }}</p>
+            <p><strong>Email:</strong> {{ email }}</p>
+            {% if preferences %}
+                <p><strong>Your interests:</strong> {{ preferences | join(', ') }}</p>
+            {% else %}
+                <p class="muted">No interests saved yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- Add this section to profile.html before the action-buttons div -->
+
+        <div style="margin-top:30px; padding:20px; background:rgba(255,255,255,0.1); border-radius:15px;">
+            <h3 style="color:#fff; margin-bottom:15px; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-map-marked-alt"></i> Your Saved Trip Plans
+            </h3>
+            <div id="savedTripsContainer" style="max-height:400px; overflow-y:auto;">
+                <p style="color:#ccc; text-align:center; padding:20px;">Loading your trips...</p>
+            </div>
+        </div>
+
+        <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <a href="/preferences" class="logout-btn" style="background:#2563eb;">Edit Interests</a>
+            <a href="/history" class="logout-btn" style="background:#0ea5e9;">View History</a>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        // Optional: If you want to show a preview of the image before upload (client-side)
+        document.getElementById('profile_picture').addEventListener('change', function(event) {
+            const [file] = event.target.files;
+            if (file) {
+                document.getElementById('current-profile-img').src = URL.createObjectURL(file);
+            }
+        });
+
+        // Load saved trips on profile page load
+        async function loadSavedTrips() {
+            try {
+                const response = await fetch('/saved_trips');
+                const data = await response.json();
+                
+                const container = document.getElementById('savedTripsContainer');
+                
+                if (data.trips && data.trips.length > 0) {
+                    let html = '';
+                    data.trips.forEach(trip => {
+                        html += `
+                            <div style="background:rgba(255,255,255,0.15); padding:15px; margin:10px 0; border-radius:8px; border-left:4px solid #00f2fe;">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <div>
+                                        <h4 style="color:#fff; margin:0; font-size:1.1rem;">
+                                            ✈️ ${trip.days} Days Trip
+                                        </h4>
+                                        <p style="color:#ccc; margin:5px 0; font-size:0.9rem;">
+                                            Budget: ₹${trip.budget.toLocaleString()} | Created: ${new Date(trip.created_at).toLocaleDateString()}
+                                        </p>
+                                    </div>
+                                    <div style="display:flex; gap:10px;">
+                                        <a href="/download_itinerary/${trip.trip_id}" 
+                                           style="background:#4caf50; color:white; padding:8px 15px; border-radius:6px; text-decoration:none; font-size:0.9rem;"
+                                           title="Download PDF">
+                                            <i class="fas fa-download"></i> PDF
+                                        </a>
+                                        <button onclick="viewTrip('${trip.trip_id}')"
+                                                style="background:#2196f3; color:white; border:none; padding:8px 15px; border-radius:6px; cursor:pointer; font-size:0.9rem;">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = `
+                        <p style="color:#ccc; text-align:center; padding:20px;">
+                            No saved trips yet. <a href="/trip_planner" style="color:#00f2fe; text-decoration:none;">Plan your first trip!</a>
+                        </p>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading trips:', error);
+                document.getElementById('savedTripsContainer').innerHTML = `
+                    <p style="color:#ff6b6b; text-align:center;">Error loading trips</p>
+                `;
+            }
+        }
+
+        function viewTrip(tripId) {
+            alert('Trip view feature coming soon! Trip ID: ' + tripId);
+        }
+
+        // Load trips when page loads
+        document.addEventListener('DOMContentLoaded', loadSavedTrips);
+    </script>
+
+</body>
+</html>

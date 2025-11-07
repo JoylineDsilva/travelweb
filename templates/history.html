@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your History</title>
+    <style>
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;margin:0;padding:0;background:linear-gradient(135deg,#f5f7fa,#c3cfe2);min-height:100vh}
+        .container{max-width:900px;margin:30px auto;background:#fff;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.08);padding:24px}
+        h1{margin:0 0 16px;color:#2c3e50}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+        .card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:16px}
+        table{width:100%;border-collapse:collapse}
+        th,td{padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:left}
+        .tag{display:inline-block;border:1px solid #e5e7eb;border-radius:9999px;padding:2px 8px;background:#fff;margin-right:6px;margin-bottom:6px}
+        nav{padding:12px;text-align:center}
+        nav a{color:#4a6ee0;text-decoration:none;margin:0 8px}
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a> | <a href="/places">Explore Places</a>
+    </nav>
+    <div class="container">
+        <h1>Your Search History</h1>
+        <div class="grid">
+            <div class="card">
+                <h3>Recent activity</h3>
+                <table>
+                    <thead>
+                        <tr><th>Type</th><th>When</th><th>Source</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for h in recent %}
+                        <tr>
+                            <td>{{ (h.query or h.place_type).replace('_',' ').title() }}</td>
+                            <td>{{ h.timestamp }}</td>
+                            <td>{{ h.location_type or h.source or 'places' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="card">
+                <h3>Top categories</h3>
+                {% for k, v in counts.items() %}
+                    <span class="tag">{{ k.replace('_',' ').title() }} × {{ v }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

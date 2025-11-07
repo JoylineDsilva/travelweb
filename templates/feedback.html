@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Feedback Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            color: white;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #6a11cb;
+            font-weight: 600;
+            margin: 0 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #2575fc;
+            text-decoration: underline;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .form-section, .feedback-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+        }
+        
+        .form-section h2, .feedback-section h2 {
+            color: #6a11cb;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: #6a11cb;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        button {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .feedback-list {
+            list-style: none;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .feedback-list li {
+            background: #f8f9fa;
+            border-left: 4px solid #6a11cb;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .feedback-list strong {
+            color: #6a11cb;
+            font-size: 1.1rem;
+        }
+        
+        .feedback-list .location {
+            color: #2575fc;
+            font-style: italic;
+            margin-left: 5px;
+        }
+        
+        .feedback-list .text {
+            margin-top: 8px;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .form-section, .feedback-section {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Travel Feedback Portal</h1>
+            <p>Share your experiences and read feedback from other travelers</p>
+        </header>
+        
+        <nav>
+            <a href="/"><i class="fas fa-home"></i> Home</a> | 
+            <a href="/places"><i class="fas fa-map-marked-alt"></i> Explore Places</a> |
+            <a href="/feedback" class="active"><i class="fas fa-comments"></i> Feedback</a>
+        </nav>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2>Submit Your Feedback</h2>
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="username">Your Name:</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Place Visited:</label>
+                        <input type="text" id="location" name="location" placeholder="Where did you go?" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedback">Your Feedback:</label>
+                        <textarea id="feedback" name="feedback" placeholder="Share your experience..." required></textarea>
+                    </div>
+                    
+                    <button type="submit"><i class="fas fa-paper-plane"></i> Submit Feedback</button>
+                </form>
+                
+                <!-- Message display section from your second code snippet -->
+                {% if message %}
+                <div class="message success">
+                    {{ message }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="feedback-section">
+                <h2>Previous Feedback</h2>
+                <ul class="feedback-list">
+                    {% for fb in feedbacks %}
+                    <li>
+                        <strong>{{ fb['username'] }}</strong>
+                        <span class="location">({{ fb['location'] }})</span>
+                        <p class="text">{{ fb['feedback'] }}</p>
+                    </li>
+                    {% endfor %}
+                    
+                    <!-- Sample feedback entries (will be replaced by server-side content) -->
+                    <li>
+                        <strong>Sarah Johnson</strong>
+                        <span class="location">(Paris, France)</span>
+                        <p class="text">The Eiffel Tower was absolutely breathtaking at night! The city of lights definitely lived up to its name.</p>
+                    </li>
+                    <li>
+                        <strong>Michael Chen</strong>
+                        <span class="location">(Kyoto, Japan)</span>
+                        <p class="text">The cherry blossoms were in full bloom during my visit. The temples and gardens were so peaceful and beautiful.</p>
+                    </li>
+                    <li>
+                        <strong>Emma Rodriguez</strong>
+                        <span class="location">(Santorini, Greece)</span>
+                        <p class="text">The sunset in Oia was the most beautiful I've ever seen. The blue-domed churches and white buildings were stunning.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Travel Feedback Portal | Designed with <i class="fas fa-heart" style="color: #ff4d4d;"></i></p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple form validation and message handling
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const username = document.getElementById('username').value;
+            const location = document.getElementById('location').value;
+            const feedback = document.getElementById('feedback').value;
+            
+            if (!username || !location || !feedback) {
+                e.preventDefault();
+                alert('Please fill in all fields before submitting.');
+            }
+        });
+        
+        // Simulate message display for demo purposes
+        setTimeout(function() {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message success';
+            messageDiv.textContent = 'Thank you! Your feedback has been submitted successfully.';
+            document.querySelector('.form-section').appendChild(messageDiv);
+            
+            // Remove message after 5 seconds
+            setTimeout(function() {
+                messageDiv.style.opacity = '0';
+                messageDiv.style.transition = 'opacity 0.5s';
+                setTimeout(function() {
+                    messageDiv.remove();
+                }, 500);
+            }, 5000);
+        }, 1000);
+    </script>
+</body>

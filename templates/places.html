@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nearby Places</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            text-align: center;
+            min-height: 100vh;
+        }
+        nav {
+            background: rgba(255,255,255,0.8);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        nav a {
+            text-decoration: none;
+            color: #4a6ee0;
+            margin: 0 15px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            background: #4a6ee0;
+            color: #fff;
+        }
+        h1 {
+            margin-top: 30px;
+            font-size: 2.8rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        h2 {
+            margin-top: 30px;
+            font-size: 2rem;
+            color: #34495e;
+        }
+        .container {
+            background: rgba(255,255,255,0.9);
+            padding: 25px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-top: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            color: #2c3e50;
+        }
+        form {
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        select, input, button {
+            padding: 10px;
+            margin: 8px 0 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 1rem;
+            background: white;
+        }
+        button {
+            background: #4a6ee0;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            font-weight: 600;
+        }
+        button:hover {
+            background: #3a5bc7;
+            transform: scale(1.02);
+        }
+        .location-choice button {
+            font-size: 1.2rem;
+            padding: 15px 30px;
+            margin: 10px;
+            width: auto;
+            border-radius: 10px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        li {
+            background: rgba(255,255,255,0.9);
+            margin: 10px auto;
+            padding: 15px;
+            border-radius: 12px;
+            max-width: 600px;
+            text-align: left;
+            transition: 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            color: #2c3e50;
+        }
+        li:hover {
+            background: rgba(255,255,255,1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        li a {
+            color: #4a6ee0;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        li a:hover {
+            text-decoration: underline;
+        }
+        .flash {
+            padding: 1em;
+            margin: 1em auto;
+            border: 1px solid #d4edda;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+            max-width: 600px;
+        }
+        .flash.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+        
+        /* New styles for nearby places modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 25px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .close {
+            color: #7f8c8d;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #4a6ee0;
+        }
+        .place-type-selector {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            align-items: center;
+        }
+        .place-type-selector select {
+            flex: 1;
+        }
+        .place-type-selector button {
+            width: auto;
+            padding: 10px 20px;
+        }
+        #nearbyMap {
+            height: 400px;
+            width: 100%;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        .place-details {
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: left;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        .travel-modes {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .travel-modes button {
+            flex: 1;
+            padding: 8px;
+            font-size: 0.9rem;
+        }
+        .travel-modes button.active {
+            background: #4a6ee0;
+            color: white;
+        }
+        .info-section {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+        }
+    </style>
+    <script>
+        // --- CHANGE 1: Get user's location on page load ---
+        let userLat = null, userLng = null;
+        let hasUserLocation = false;
+        let map;
+        let markers = [];
+        let infoWindow;
+        let currentSelectedPlace = null;
+        
+        window.onload = function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        userLat = position.coords.latitude;
+                        userLng = position.coords.longitude;
+                        hasUserLocation = true;
+                        console.log("User location captured:", userLat, userLng);
+                    },
+                    () => {
+                        console.warn("User denied location access. Distance will be from search center.");
+                    }
+                );
+            }
+        };
+
+        // --- NEW FUNCTION: Show Nearby Places Map ---
+        function showNearbyPlacesMap() {
+            if (!hasUserLocation) {
+                alert("Please allow location access to use this feature.");
+                return;
+            }
+            
+            document.getElementById("nearbyPlacesModal").style.display = "block";
+            initializeMap();
+        }
+
+        // --- NEW FUNCTION: Initialize Google Map ---
+        function initializeMap() {
+            const mapElement = document.getElementById("nearbyMap");
+            const mapOptions = {
+                center: { lat: userLat, lng: userLng },
+                zoom: 14
+            };
+            
+            map = new google.maps.Map(mapElement, mapOptions);
+            
+            // Add user location marker
+            new google.maps.Marker({
+                position: { lat: userLat, lng: userLng },
+                map: map,
+                title: "Your Location",
+                icon: {
+                    url: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+                }
+            });
+            
+            // Search for nearby hospitals by default
+            searchNearbyPlaces();
+        }
+
+        // --- NEW FUNCTION: Search Nearby Places ---
+        function searchNearbyPlaces() {
+            const placeType = document.getElementById("placeType").value;
+            clearMarkers();
+            
+            fetch("/nearby_medical_places", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    lat: userLat,
+                    lng: userLng,
+                    place_type: placeType
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                displayPlacesOnMap(data.places);
+            })
+            .catch(error => {
+                console.error("Error fetching nearby places:", error);
+            });
+        }
+
+        // --- NEW FUNCTION: Display Places on Map ---
+        function displayPlacesOnMap(places) {
+            places.forEach(place => {
+                const marker = new google.maps.Marker({
+                    position: { lat: place.lat, lng: place.lng },
+                    map: map,
+                    title: place.name,
+                    placeData: place // Store place data with marker
+                });
+                
+                markers.push(marker);
+                
+                marker.addListener("click", () => {
+                    showPlaceDetails(place, marker);
+                });
+            });
+        }
+
+        // --- NEW FUNCTION: Show Place Details ---
+        function showPlaceDetails(place, marker) {
+            currentSelectedPlace = place;
+            const detailsDiv = document.getElementById("placeDetails");
+            
+            // Show basic info immediately
+            detailsDiv.innerHTML = `
+                <h3>${place.name}</h3>
+                <p>⭐ Rating: ${place.rating || "N/A"}</p>
+                <p>📍 Address: ${place.address || "N/A"}</p>
+                
+                <div class="travel-modes">
+                    <button onclick="getTravelInfo('WALK')">🚶 Walking</button>
+                    <button onclick="getTravelInfo('DRIVE')">🚗 Driving</button>
+                    <button onclick="getTravelInfo('BICYCLE')">🚴 Bicycle</button>
+                </div>
+                
+                <div id="travelInfo" class="info-section">
+                    <p>Select a travel mode to see distance and time</p>
+                </div>
+                
+                <div id="wikiInfo" class="info-section">
+                    <button onclick="fetchWikipediaInfo()">📚 Get Wikipedia Info</button>
+                </div>
+                
+                <div id="reviewsInfo" class="info-section">
+                    <button onclick="fetchPlaceReviews()">💬 Show Reviews</button>
+                </div>
+            `;
+            
+            // Center map on selected place
+            map.setCenter({ lat: place.lat, lng: place.lng });
+            map.setZoom(16);
+            
+            // Auto-fetch walking distance by default
+            getTravelInfo('WALK');
+        }
+
+        // --- NEW FUNCTION: Get Travel Information ---
+        function getTravelInfo(mode) {
+            if (!currentSelectedPlace) return;
+            
+            fetch("/distance_info", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    user_lat: userLat,
+                    user_lng: userLng,
+                    place_lat: currentSelectedPlace.lat,
+                    place_lng: currentSelectedPlace.lng,
+                    mode: mode
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("travelInfo").innerHTML = `
+                    <h4>Travel Information (${mode.toLowerCase()})</h4>
+                    <p>📍 Distance: ${data.distance}</p>
+                    <p>⏱️ Duration: ${data.duration}</p>
+                `;
+            })
+            .catch(error => {
+                console.error("Error fetching travel info:", error);
+                document.getElementById("travelInfo").innerHTML = `
+                    <h4>Travel Information (${mode.toLowerCase()})</h4>
+                    <p>Error fetching travel information</p>
+                `;
+            });
+        }
+
+        // --- NEW FUNCTION: Fetch Wikipedia Information ---
+        function fetchWikipediaInfo() {
+            if (!currentSelectedPlace) return;
+            
+            document.getElementById("wikiInfo").innerHTML = "<p>Loading Wikipedia information...</p>";
+            
+            fetch("/wikipedia_info", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    place_name: currentSelectedPlace.name
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("wikiInfo").innerHTML = `
+                    <h4>Wikipedia Information</h4>
+                    <p>${data.summary}</p>
+                    ${data.url ? `<a href="${data.url}" target="_blank" style="color: #4a6ee0;">Read more on Wikipedia</a>` : ''}
+                `;
+            })
+            .catch(error => {
+                console.error("Error fetching Wikipedia info:", error);
+                document.getElementById("wikiInfo").innerHTML = `
+                    <h4>Wikipedia Information</h4>
+                    <p>Error fetching Wikipedia information</p>
+                `;
+            });
+        }
+
+        // --- NEW FUNCTION: Fetch Place Reviews ---
+        function fetchPlaceReviews() {
+            if (!currentSelectedPlace) return;
+            
+            document.getElementById("reviewsInfo").innerHTML = "<p>Loading reviews...</p>";
+            
+            fetch("/place_reviews", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    place_id: currentSelectedPlace.place_id
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                let reviewsHTML = "<h4>Reviews</h4>";
+                if (data.reviews && data.reviews.length > 0) {
+                    data.reviews.forEach(review => {
+                        reviewsHTML += `
+                            <div style="border-bottom: 1px solid #eee; padding: 10px 0; margin: 10px 0;">
+                                <p><strong>${review.author_name}</strong> ⭐ ${review.rating}/5</p>
+                                <p style="font-style: italic;">"${review.text}"</p>
+                                <small>${review.relative_time_description || ''}</small>
+                            </div>
+                        `;
+                    });
+                } else {
+                    reviewsHTML += "<p>No reviews available for this place.</p>";
+                }
+                document.getElementById("reviewsInfo").innerHTML = reviewsHTML;
+            })
+            .catch(error => {
+                console.error("Error fetching reviews:", error);
+                document.getElementById("reviewsInfo").innerHTML = `
+                    <h4>Reviews</h4>
+                    <p>Error fetching reviews</p>
+                `;
+            });
+        }
+
+        // --- NEW FUNCTION: Clear Markers ---
+        function clearMarkers() {
+            markers.forEach(marker => marker.setMap(null));
+            markers = [];
+            currentSelectedPlace = null;
+        }
+
+        // --- NEW FUNCTION: Close Modal ---
+        function closeModal() {
+            document.getElementById("nearbyPlacesModal").style.display = "none";
+            clearMarkers();
+        }
+
+        // --- END OF NEW FUNCTIONS ---
+
+        function showPositionAndSubmit(position) {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            document.getElementById("lat").value = lat;
+            document.getElementById("lng").value = lng;
+            document.getElementById("user_lat").value = lat;
+            document.getElementById("user_lng").value = lng;
+            document.getElementById("search-container").style.display = "block";
+            document.getElementById("location-choice-container").style.display = "none";
+        }
+
+        function useCurrentLocation() {
+            if (hasUserLocation) {
+                showPositionAndSubmit({ coords: { latitude: userLat, longitude: userLng } });
+            } else if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showPositionAndSubmit, () => {
+                    alert("Could not get your location. Please allow location access.");
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        function useMangaloreLocation() {
+            document.getElementById("lat").value = "{{ mangalore_lat }}";
+            document.getElementById("lng").value = "{{ mangalore_lng }}";
+            if (hasUserLocation) {
+                document.getElementById("user_lat").value = userLat;
+                document.getElementById("user_lng").value = userLng;
+            }
+            document.getElementById("search-container").style.display = "block";
+            document.getElementById("location-choice-container").style.display = "none";
+        }
+
+        function toggleCustomInput(value) {
+            const customInput = document.getElementById("custom_place_type");
+            customInput.style.display = value === "custom" ? "block" : "none";
+        }
+
+        async function updateDistances() {
+            const travelMode = document.getElementById("travel_mode").value;
+            const lat = userLat || document.getElementById("user_lat").value || document.getElementById("lat").value;
+            const lng = userLng || document.getElementById("user_lng").value || document.getElementById("lng").value;
+            if (!lat || !lng) return;
+
+            const placeElements = document.querySelectorAll(".place-item");
+            for (const li of placeElements) {
+                const placeLat = li.dataset.lat;
+                const placeLng = li.dataset.lng;
+                if (!placeLat || !placeLng) continue;
+
+                const res = await fetch("/distance_info", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        user_lat: lat,
+                        user_lng: lng,
+                        place_lat: placeLat,
+                        place_lng: placeLng,
+                        mode: travelMode
+                    })
+                });
+                const data = await res.json();
+                li.querySelector(".distance").innerText = data.distance;
+                li.querySelector(".duration").innerText = data.duration;
+            }
+        }
+    </script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_api_key }}&callback=initMap"></script>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/feedback">Submit Feedback</a>
+        <a href="#" onclick="openPersonalized()">Places to Visit</a>
+    </nav>
+    <h1>Find Nearby Places</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <div id="location-choice-container" class="container">
+        <h2>Choose Your Location</h2>
+        <div class="location-choice">
+            <button onclick="useCurrentLocation()">📍 Use My Current Location</button>
+            <button onclick="useMangaloreLocation()">🏙️ Explore Mangalore</button>
+            <!-- NEW BUTTON: Use Nearby Places -->
+            <button onclick="showNearbyPlacesMap()">🏥 Use Nearby Medical Places</button>
+            <button onclick="openPersonalized()">✨ Places to Visit</button>
+        </div>
+    </div>
+
+    <!-- NEW MODAL: Nearby Places Map -->
+    <div id="nearbyPlacesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Find Nearby Essential Places</h3>
+            <div class="place-type-selector">
+                <select id="placeType">
+                    <option value="hospital">Hospitals</option>
+                    <option value="pharmacy">Pharmacies</option>
+                    <option value="doctor">Doctors</option>
+                    <option value="dentist">Dentists</option>
+                    <option value="clinic">Clinics</option>
+                    <option value="medical_supply">Medical Supplies</option>
+                </select>
+                <button onclick="searchNearbyPlaces()">Search</button>
+            </div>
+            <div id="nearbyMap"></div>
+            <div id="placeDetails" class="place-details"></div>
+        </div>
+    </div>
+
+    <div id="search-container" class="container" style="display:none;">
+        <form method="POST">
+            <input type="hidden" id="lat" name="lat">
+            <input type="hidden" id="lng" name="lng">
+            <input type="hidden" id="user_lat" name="user_lat">
+            <input type="hidden" id="user_lng" name="user_lng">
+            <label>Choose Type:</label>
+            <select name="place_type" onchange="toggleCustomInput(this.value)">
+                <option value="restaurant">Restaurant</option>
+                <option value="cafe">Cafe</option>
+                <option value="hindu_temple">Temple</option>
+                <option value="church">Church</option>
+                <option value="mosque">Mosque</option>
+                <option value="lodging">Hotel</option>
+                <option value="shopping_mall">Mall</option>
+                <option value="hospital">Hospital</option>
+                <option value="park">Park</option>
+                <option value="custom">Other...</option>
+            </select>
+            <input type="text" id="custom_place_type" name="custom_place_type" placeholder="e.g., beach, museum" style="display:none;">
+            <label>Travel Mode:</label>
+            <select id="travel_mode" name="travel_mode" onchange="updateDistances()">
+                <option value="DRIVE">Car / Driving</option>
+                <option value="WALK">Walking</option>
+                <option value="BICYCLE">Bicycle</option>
+                <option value="TRANSIT">Public Transit</option>
+            </select>
+            <label for="preference">Recommendation Preference:</label>
+            <select id="preference" name="preference">
+                <option value="rating">Highest Rated</option>
+                <option value="closest">Closest</option>
+            </select>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    {% set seen_ids = [] %}
+    {% if recommended %}
+        <h2>✨ Recommended for You ({{ preference }})</h2>
+        <ul>
+            {% for r in recommended %}
+                {% if r.place_id not in seen_ids %}
+                    {% set _ = seen_ids.append(r.place_id) %}
+                    <li class="place-item" data-id="{{ r.place_id }}" data-lat="{{ r.lat }}" data-lng="{{ r.lng }}">
+                        <b><a href="/place/{{ r.place_id }}">{{ r.name }}</a></b> - ⭐ {{ r.rating }} <br>
+                        📍 Distance: <span class="distance">{{ r.distance }}</span> | ⏳ Duration: <span class="duration">{{ r.duration }}</span>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if places %}
+        <h2>📍 All Nearby {{ place_type|capitalize }} in Mangalore</h2>
+        <ul>
+            {% for place in places %}
+                {% if place.place_id not in seen_ids %}
+                    {% set _ = seen_ids.append(place.place_id) %}
+                    <li class="place-item" data-id="{{ place.place_id }}" data-lat="{{ place.lat }}" data-lng="{{ place.lng }}">
+                        <b><a href="/place/{{ place.place_id }}">{{ place.name }}</a></b> - ⭐ {{ place.rating }} <br>
+                        📍 Distance: <span class="distance">{{ place.distance }}</span> | ⏳ Duration: <span class="duration">{{ place.duration }}</span>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <!-- Personalized modal -->
+    <div id="personalizedModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePersonalized()">&times;</span>
+            <h3>Places to Visit for You</h3>
+            <div class="place-type-selector">
+                <label>Travel Mode</label>
+                <select id="pvTravelMode">
+                    <option value="DRIVE">Car / Driving</option>
+                    <option value="WALK">Walking</option>
+                    <option value="BICYCLE">Bicycle</option>
+                    <option value="TRANSIT">Public Transit</option>
+                </select>
+                <button onclick="fetchPersonalized()">Refresh</button>
+            </div>
+            <div id="pvList"></div>
+        </div>
+    </div>
+
+    <script>
+        function openPersonalized(){
+            if (!hasUserLocation) { alert('Please allow location.'); return; }
+            document.getElementById('personalizedModal').style.display='block';
+            fetchPersonalized();
+        }
+        function closePersonalized(){
+            document.getElementById('personalizedModal').style.display='none';
+        }
+        async function fetchPersonalized(){
+            const travelMode = document.getElementById('pvTravelMode').value;
+            const div = document.getElementById('pvList');
+            div.innerHTML = '<p>Loading personalized places…</p>';
+            try{
+                const res = await fetch('/places_to_visit',{
+                    method:'POST', headers:{'Content-Type':'application/json'},
+                    body: JSON.stringify({ lat: userLat, lng: userLng, travel_mode: travelMode })
+                });
+                const data = await res.json();
+                if(!data.recommended || data.recommended.length===0){ div.innerHTML = '<p>No personalized results yet.</p>'; return; }
+                let html = '<ul>';
+                data.recommended.forEach(p=>{
+                    html += `<li><b><a href="/place/${p.place_id}">${p.name}</a></b> — ⭐ ${p.rating || 'N/A'}<br/>📍 ${p.distance} • ⏳ ${p.duration} • <small>${(p.type||'').replace('_',' ')}</small></li>`;
+                });
+                html += '</ul>';
+                div.innerHTML = html;
+            }catch(e){
+                div.innerHTML = '<p>Unable to load personalized places right now.</p>';
+            }
+        }
+    </script>
+</body>
+</html>

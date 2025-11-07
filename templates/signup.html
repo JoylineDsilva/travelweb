@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Travel Guide</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f8ff 0%, #e0e8ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Travel-themed background elements */
+        .travel-icon {
+            position: absolute;
+            opacity: 0.1;
+            color: #4361ee;
+            z-index: -1;
+        }
+        
+        .icon-1 {
+            top: 10%;
+            left: 10%;
+            font-size: 40px;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .icon-2 {
+            top: 70%;
+            right: 15%;
+            font-size: 35px;
+            animation: float 10s ease-in-out infinite 1s;
+        }
+        
+        .icon-3 {
+            bottom: 15%;
+            left: 20%;
+            font-size: 30px;
+            animation: float 12s ease-in-out infinite 2s;
+        }
+        
+        .icon-4 {
+            top: 20%;
+            right: 25%;
+            font-size: 25px;
+            animation: float 9s ease-in-out infinite 3s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #4361ee, #3a7bd5, #00d2ff);
+        }
+        
+        h2 {
+            color: #4361ee;
+            margin-bottom: 20px;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #4361ee, transparent);
+            border-radius: 3px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #4361ee;
+            box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+        }
+        
+        input:valid {
+            border-color: #4cc9f0;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #4361ee 0%, #3a7bd5 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        p {
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        a {
+            color: #4361ee;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #4361ee;
+            transition: width 0.3s;
+        }
+        
+        a:hover::after {
+            width: 100%;
+        }
+        
+        .input-icon {
+            position: relative;
+        }
+        
+        .input-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            transition: color 0.3s;
+        }
+        
+        input:focus + i {
+            color: #4361ee;
+        }
+        
+        .travel-tagline {
+            color: #3a7bd5;
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <!-- Travel-themed background icons -->
+    <i class="travel-icon icon-1 fas fa-mountain"></i>
+    <i class="travel-icon icon-2 fas fa-plane"></i>
+    <i class="travel-icon icon-3 fas fa-passport"></i>
+    <i class="travel-icon icon-4 fas fa-suitcase-rolling"></i>
+    
+    <div class="container">
+        <h2>Begin Your Journey</h2>
+        <p class="travel-tagline">Create an account to discover hidden gems around the world</p>
+        <form method="POST">
+            <div class="form-group input-icon">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <i class="fas fa-user"></i>
+            </div>
+            
+            <div class="form-group input-icon">
+                <input type="email" name="email" placeholder="Email" required>
+                <i class="fas fa-envelope"></i>
+            </div>
+            
+            <div class="form-group input-icon">
+                <input type="password" name="password" placeholder="Password" required>
+                <i class="fas fa-lock"></i>
+            </div>
+            
+            <button type="submit">Start Exploring <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></button>
+        </form>
+        <p>Already have an account? <a href="{{ url_for('login') }}">Continue Your Journey</a></p>
+    </div>
+</body>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #e74c3c;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0;
+        }
+        
+        .container {
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 25px 20px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .place-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .basic-info {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .info-item i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 1.2rem;
+            width: 25px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .not-available {
+            color: var(--gray);
+            font-style: italic;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .festival-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .festival-item {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .festival-name {
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .festival-details {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .review-item {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .review-author {
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .rating {
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: var(--light);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        /* Feedback Form Styles */
+        .feedback-form {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px dashed #ccc;
+        }
+
+        .feedback-form textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            margin-bottom: 10px;
+        }
+
+        .feedback-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .feedback-form button {
+            background: var(--secondary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .feedback-form button:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .feedback-form button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .user-feedback-item {
+            background: #e8f5e9;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .feedback-success {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .feedback-error {
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .place-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .basic-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .festival-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h2><i class="fas fa-map-marker-alt"></i> TravelExplorer</h2>
+            </div>
+            <div class="nav-links">
+                <a href="/"><i class="fas fa-home"></i> Home</a>
+                <a href="/places"><i class="fas fa-arrow-left"></i> Back to Places</a>
+                <a href="/feedback"><i class="fas fa-comment"></i> Overall Feedback</a>
+            </div>
+        </nav>
+        
+        <h1>{{ details.name }}</h1>
+        <div class="tags">
+            <span class="tag"><i class="fas fa-star"></i> {{ details.rating or "N/A" }}</span>
+            <span class="tag"><i class="fas fa-map-pin"></i> {{ details.formatted_address.split(',')[0] or "N/A" }}</span>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="basic-info">
+            <div class="info-item">
+                <i class="fas fa-map-marked-alt"></i>
+                <span><b>Address:</b> {{ details.formatted_address or "N/A" }}</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-star-half-alt"></i>
+                <span><b>Rating:</b> {{ details.rating or "N/A" }}</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-globe"></i>
+                <span><b>Website:</b> 
+                    {% if details.website %}
+                        <a href="{{ details.website }}" target="_blank">Visit Website</a>
+                    {% else %}
+                        <span class="not-available">Not Available</span>
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+        
+        <!-- Wikipedia Biography Section (Now using Gemini) -->
+        <div class="card">
+            <h2><i class="fab fa-wikipedia-w"></i> About this Place</h2>
+            {% if wiki_summary %}
+                <p>{{ wiki_summary }}</p>
+                <!-- Wikipedia link removed since we're using Gemini -->
+            {% else %}
+                <p class="not-available">No information available.</p>
+            {% endif %}
+        </div>
+        
+        <!-- Seasonal Festivals Section -->
+        <div class="card">
+            <h2><i class="fas fa-calendar-alt"></i> Seasonal Festivals Nearby</h2>
+            {% if festivals %}
+                <div class="festival-list">
+                    {% for f in festivals %}
+                        <div class="festival-item">
+                            <div class="festival-name">{{ f.name }}</div>
+                            <div class="festival-details">
+                                <i class="far fa-calendar"></i> {{ f.date }} <br>
+                                <i class="fas fa-map-marker-alt"></i> {{ f.location }}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="not-available">No upcoming festivals found.</p>
+            {% endif %}
+        </div>
+        
+        <!-- Reviews and Feedback Section -->
+        <div class="card">
+            <h2><i class="fas fa-comments"></i> Reviews & Feedback</h2>
+            
+            <!-- User Feedback Form -->
+            <div class="feedback-form">
+                <h3 style="margin-bottom: 10px;"><i class="fas fa-pencil-alt"></i> Share Your Experience</h3>
+                <textarea id="feedbackText" placeholder="Tell us about your experience at this place..."></textarea>
+                <button id="submitFeedback" onclick="submitFeedback()">
+                    <i class="fas fa-paper-plane"></i> Submit Feedback
+                </button>
+                <div id="feedbackSuccess" class="feedback-success">
+                    <i class="fas fa-check-circle"></i> Thank you! Your feedback has been submitted.
+                </div>
+                <div id="feedbackError" class="feedback-error">
+                    <i class="fas fa-exclamation-circle"></i> Please write something before submitting.
+                </div>
+            </div>
+
+            <!-- Google Reviews -->
+            {% if details.reviews %}
+                <h3 style="margin-top: 30px; margin-bottom: 15px; color: var(--dark);">
+                    <i class="fab fa-google"></i> Google Reviews
+                </h3>
+                <div class="review-list">
+                    {% for r in details.reviews %}
+                        <div class="review-item">
+                            <div class="review-author">{{ r.author_name }}</div>
+                            <div class="rating">
+                                {% for i in range(5) %}
+                                    {% if i < r.rating %}
+                                        <i class="fas fa-star"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <p>{{ r.text }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- User Feedbacks -->
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: var(--dark);">
+                <i class="fas fa-users"></i> User Feedback
+            </h3>
+            <div id="userFeedbackList" class="review-list">
+                <p class="not-available">Loading user feedback...</p>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="/places" class="btn btn-primary">
+                <i class="fas fa-arrow-left"></i> Back to All Places
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const placeId = "{{ place_id }}";
+
+        // Load user feedbacks when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            loadUserFeedbacks();
+        });
+
+        // Function to submit feedback
+        async function submitFeedback() {
+            const feedbackText = document.getElementById('feedbackText').value.trim();
+            const submitBtn = document.getElementById('submitFeedback');
+            const successMsg = document.getElementById('feedbackSuccess');
+            const errorMsg = document.getElementById('feedbackError');
+
+            // Hide previous messages
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            if (!feedbackText) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Disable button while submitting
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+            try {
+                const response = await fetch(`/place/${placeId}/feedback`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        feedback: feedbackText
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Clear the textarea
+                    document.getElementById('feedbackText').value = '';
+                    
+                    // Show success message
+                    successMsg.style.display = 'block';
+                    
+                    // Reload feedbacks to show the new one
+                    loadUserFeedbacks();
+
+                    // Hide success message after 3 seconds
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 3000);
+                } else {
+                    errorMsg.textContent = data.error || 'Failed to submit feedback. Please try again.';
+                    errorMsg.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error submitting feedback:', error);
+                errorMsg.textContent = 'An error occurred. Please try again.';
+                errorMsg.style.display = 'block';
+            } finally {
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Feedback';
+            }
+        }
+
+        // Function to load user feedbacks
+        async function loadUserFeedbacks() {
+            const feedbackList = document.getElementById('userFeedbackList');
+
+            try {
+                const response = await fetch(`/place/${placeId}/feedbacks`);
+                const data = await response.json();
+
+                if (data.feedbacks && data.feedbacks.length > 0) {
+                    feedbackList.innerHTML = '';
+                    data.feedbacks.forEach(feedback => {
+                        const feedbackItem = document.createElement('div');
+                        feedbackItem.className = 'review-item user-feedback-item';
+                        feedbackItem.innerHTML = `
+                            <div class="review-author">
+                                <i class="fas fa-user-circle"></i> ${feedback.username}
+                            </div>
+                            <p>${feedback.text}</p>
+                        `;
+                        feedbackList.appendChild(feedbackItem);
+                    });
+                } else {
+                    feedbackList.innerHTML = '<p class="not-available">No user feedback yet. Be the first to share your experience!</p>';
+                }
+            } catch (error) {
+                console.error('Error loading feedbacks:', error);
+                feedbackList.innerHTML = '<p class="not-available">Unable to load user feedback.</p>';
+            }
+        }
+    </script>
+</body>
+</html>
